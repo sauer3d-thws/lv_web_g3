@@ -31,7 +31,7 @@ footer: '[zurück zur Übersicht](../index.html)'
 | Meilenstein | Gewichtung | Schwerpunkte & Inhalt | Abgabetermin |
 | :--- | :---: | :--- | :---: |
 | 🟢 **1. Konzept & Spec** | **15 Pkt.** | Wireframes, Sitemap, Design-System & `spec.md` (SDD) | **03.11.2026** |
-| 🔵 **2. HTML5 & CSS3** | **25 Pkt.** | Semantisches HTML5, Responsive Flexbox/Grid, Rechtliches | **01.12.2026** |
+| 🔵 **2. HTML5 & CSS3** | **25 Pkt.** | Semantisches HTML5, Responsive Flexbox/Grid, Rechtliches | **15.12.2026** |
 | 🟡 **3. JavaScript & Geodaten** | **35 Pkt.** | DOM-Events, Async Fetch, GeoJSON/Leaflet, Formular & Storage | **12.01.2027** |
 | 🔴 **4. Doku & Verteidigung** | **25 Pkt.** | SDD-Prompt-Protokoll (`sdd-protokoll.md`) & 5-Min-Kolloquium | **19.01.2027** |
 
