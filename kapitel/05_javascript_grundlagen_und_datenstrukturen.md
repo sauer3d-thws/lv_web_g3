@@ -1428,9 +1428,23 @@ const basisConfig = { theme: "dark", fontSize: 16 };
 const userConfig = { ...basisConfig, fontSize: 18, sidebar: true };
 ```
 
-> **Unterschied:** **Spread (`...`)** entpackt Elemente; **Rest (`...`)** packt Elemente in ein Array zusammen!
+---
+### Der Rest-Operator (`...`)
 
+Sammelt alle **übrigen („restlichen“) Elemente** auf der linken Seite einer Zuweisung (Destructuring) oder in Funktionsparametern ein und bündelt sie in einem **neuen Array bzw. Objekt**.  
+*Wichtig:* Der Rest-Operator muss dabei immer **ganz am Ende** stehen (z. B. `[a, ...rest]`).
 
+```javascript
+// 1. Array-Destructuring mit Rest:
+const [ersteStadt, ...weitereStaedte] = ["Würzburg", "Bamberg", "Nürnberg"];
+// ersteStadt = "Würzburg", weitereStaedte = ["Bamberg", "Nürnberg"]
+
+// 2. Objekt-Destructuring mit Rest (Eigenschaft abtrennen):
+const profil = { name: "Sarah", stadt: "Würzburg", alter: 24 };
+const { alter, ...basisProfil } = profil; // basisProfil = { name: "Sarah", stadt: "Würzburg" }
+```
+---
+> **Unterschied:** **Spread (`...`)** entpackt Elemente; **Rest (`...`)** packt Elemente in ein Array/Objekt zusammen!
 ---
 ### Praxis-Check: Arrays & Moderne Methoden im Einsatz
 
