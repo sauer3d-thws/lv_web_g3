@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Hands-on 18: Leaflet & GeoJSON mit fetch()</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <h1>Hands-on 18: GeoJSON asynchron in Leaflet laden</h1>
+  <p id="status">Bereit.</p>
+  <div id="karte" style="height: 450px; border-radius: 8px;"></div>
+
+  <script>
+    const karte = L.map("karte").setView([49.79, 9.93], 13);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(karte);
+
+    async function ladeOrte() {
+      const status = document.querySelector("#status");
+      try {
+        const antwort = await fetch("18_orte.geojson");
+        if (!antwort.ok) throw new Error(`HTTP-Fehler: ${antwort.status}`);
+        const geojson = await antwort.json();
+
+        L.geoJSON(geojson, {
+          onEachFeature: (feature, layer) => {
+            layer.bindPopup(`<b>${feature.properties.name}</b><br>${feature.properties.kategorie}`);
+          }
+        }).addTo(karte);
+        status.textContent = "GeoJSON erfolgreich geladen!";
+      } catch (fehler) {
+        status.textContent = `Fehler: ${fehler.message}`;
+      }
+    }
+
+    ladeOrte();
+  </script>
+</body>
+</html>

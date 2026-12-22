@@ -599,56 +599,69 @@ Verwende ausschließlich `async / await` in Kombination mit `fetch()` für alle 
 Öffne [`Samples/JS/async-fetch-demo.html`](../Samples/JS/async-fetch-demo.html) im Browser und teste den asynchronen Geodaten-Abruf!
 
 ---
-### Hands-on 18 (1/2): Daten mit `fetch()` & `async / await` laden
+### Hands-on 18 (1/2): GeoJSON-Datei für Leaflet vorbereiten
 
-**Ziel:** Externe JSON-Daten aus dem Internet abrufen und direkt auf der Webseite anzeigen.
-
-1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `18_fetch_api.html`.
+**Ziel:** Eine eigene `.geojson`-Datei anlegen und asynchron mit `fetch()` in eine Leaflet-Karte laden.
 
 ---
 
-2. **HTML mit `<script>` abtippen:**
-```html
-<!DOCTYPE html>
-<html lang="de">
-<body>
-  <h1>Hands-on 18: Fetch API</h1>
-  <button id="lade-btn">Nutzerdaten laden</button>
-  <p id="ergebnis">Noch nichts geladen...</p>
-  <script>
-    const btn = document.querySelector("#lade-btn");
-    const ausgabe = document.querySelector("#ergebnis");
-    btn.addEventListener("click", async () => {
-      ausgabe.textContent = "Lade Daten...";
-      const antwort = await fetch("https://jsonplaceholder.typicode.com/users/1");
-      const daten = await antwort.json();
-      ausgabe.textContent = `Name: ${daten.name} (Stadt: ${daten.address.city})`;
-    });
-  </script>
-</body>
-</html>
-```
+1. **Dateien anlegen:** 
+Erstelle in VS Code im selben Ordner `18_orte.geojson` und `18_leaflet_geojson.html` (Vorlage: [`Samples/JS/18_leaflet_geojson.html`](../Samples/JS/18_leaflet_geojson.html)).
 
 ---
-### Hands-on 18 (2/2): Fehlerbehandlung mit `try ... catch` einbauen
 
-3. **Ausführen & Testen:**
-   - Öffne `18_fetch_api.html` im Browser und klicke auf **Nutzerdaten laden**.
-   - Nach kurzem Laden erscheint: `Name: Leanne Graham (Stadt: Gwenborough)`.
-
-4. **Fehlerfall sauber abfangen:**
-   - Ersetze den Inhalt des Klick-Listeners durch eine abgesicherte `try ... catch`-Version:
-```javascript
-try {
-  const antwort = await fetch("https://jsonplaceholder.typicode.com/users/999999");
-  if (!antwort.ok) throw new Error(`HTTP-Fehler: ${antwort.status}`);
-  const daten = await antwort.json();
-  ausgabe.textContent = `Name: ${daten.name}`;
-} catch (fehler) {
-  ausgabe.textContent = `Fehler beim Laden: ${fehler.message}`;
+2. **`18_orte.geojson` befüllen:**
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Festung Marienberg", "kategorie": "Sehenswürdigkeit" },
+      "geometry": { "type": "Point", "coordinates": [9.919, 49.790] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "THWS Campus SHL", "kategorie": "Hochschule" },
+      "geometry": { "type": "Point", "coordinates": [9.932, 49.778] }
+    }
+  ]
 }
 ```
-   - Speichern, neu laden (`F5`) und klicken: Statt abzustürzen, zeigt die Seite sauber `Fehler beim Laden: HTTP-Fehler: 404` an.
+
+---
+### Hands-on 18 (2/2): Leaflet-Karte & `fetch()` mit `try ... catch`
+
+3. **HTML & Script in `18_leaflet_geojson.html` einfügen:**
+
+**siehe nächste Seite**
+
+---
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="karte" style="height: 400px;"></div>
+<script>
+  const karte = L.map("karte").setView([49.79, 9.93], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(karte);
+
+  async function ladeOrte() {
+    try {
+      const antwort = await fetch("18_orte.geojson");
+      if (!antwort.ok) throw new Error(`HTTP-Fehler: ${antwort.status}`);
+      const geojson = await antwort.json();
+      L.geoJSON(geojson, {
+        onEachFeature: (f, layer) => layer.bindPopup(`<b>${f.properties.name}</b>`)
+      }).addTo(karte);
+    } catch (fehler) { console.error("Fehler beim Laden:", fehler); }
+  }
+  ladeOrte();
+</script>
+```
+---
+
+4. **Mit Live Server testen:** Rechtsklick auf `18_leaflet_geojson.html` ➔ **Open with Live Server** (für lokales `fetch()` nötig!). Klicke auf die Marker für die Popups.
 
 ---
 <!-- _class: structural -->
@@ -838,12 +851,10 @@ Nutze `localStorage` für persistenten Status, `Blob` / `FileReader` für den Da
   <input id="name-input" type="text" placeholder="Dein Name">
   <button id="save-btn">Speichern</button>
   <p id="begruessung">Noch kein Name gespeichert.</p>
-
   <script>
     const input = document.querySelector("#name-input");
     const saveBtn = document.querySelector("#save-btn");
     const text = document.querySelector("#begruessung");
-
     saveBtn.addEventListener("click", () => {
       localStorage.setItem("meinName", input.value);
       text.textContent = `Gespeichert: Hallo ${input.value}!`;
@@ -864,13 +875,13 @@ if (gespeicherterName) {
   text.textContent = `Willkommen zurück, ${gespeicherterName}!`;
 }
 ```
+---
 
 4. **Testen & in den DevTools kontrollieren:**
    - Öffne `19_localstorage.html`, gib deinen Namen ein und klicke auf **Speichern**.
    - Drücke `F5` (Seite neu laden): Der Text `Willkommen zurück, ...!` erscheint sofort wieder!
    - *Profi-Check:* Drücke `F12` ➔ Reiter **Application** (Chrome) ➔ **Local Storage**: Dort siehst du den Eintrag `meinName` direkt liegen.
 
----
 
 ---
 <!-- _class: structural -->
@@ -976,11 +987,11 @@ if (!form.checkValidity()) {
 **Ziel:** Das automatische Neuladen beim Absenden verhindern und alle Felder bequem als Objekt auslesen.
 
 1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `20_formular.html`.
+---
 
 2. **HTML mit `<form>` und `<script>` abtippen:**
 ```html
-<!DOCTYPE html>
-<html lang="de">
+<!DOCTYPE html><html lang="de">
 <body>
   <h1>Hands-on 20: Formular &amp; FormData</h1>
   <form id="ort-form">
@@ -989,11 +1000,9 @@ if (!form.checkValidity()) {
     <button type="submit">Absenden</button>
   </form>
   <p id="ausgabe"></p>
-
   <script>
     const form = document.querySelector("#ort-form");
     const ausgabe = document.querySelector("#ausgabe");
-
     form.addEventListener("submit", (event) => {
       event.preventDefault(); // Verhindert das Neuladen der Seite!
       const daten = Object.fromEntries(new FormData(form));
@@ -1008,8 +1017,8 @@ if (!form.checkValidity()) {
 ### Hands-on 20 (2/2): Native HTML5-Validierung testen
 
 3. **Ausführen & gültige Daten testen:**
-   - Öffne `20_formular.html` im Browser, fülle *Stadt* (z. B. `Würzburg`) und *PLZ* (`97070`) aus und klicke auf **Absenden**.
-   - Die Seite lädt **nicht** neu und zeigt direkt `Erfasst: 97070 Würzburg`.
+- Öffne `20_formular.html` im Browser, fülle *Stadt* (z. B. `Würzburg`) und *PLZ* (`97070`) aus und klicke auf **Absenden**.
+- Die Seite lädt **nicht** neu und zeigt direkt `Erfasst: 97070 Würzburg`.
 
 4. **Pflichtfeld- & Typ-Validierung provozieren:**
    - Lade die Seite neu (`F5`), lasse das Feld *Stadt* leer und klicke auf **Absenden**.
