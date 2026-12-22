@@ -148,17 +148,14 @@ footer: '[zurück zur Übersicht](../index.html)'
 
 ### Ziel: Interaktivität, asynchrone Daten und Kartenintegration
 
-- **DOM-Manipulation & Event-Handling (10 Pkt.):**
+- **DOM-Manipulation & Event-Handling (15 Pkt.):**
   - Interaktives Mobil-Menü (Hamburger-Menü per `classList.toggle()`).
   - Mindestens 1 weiteres dynamisches Event (`input`-Filter, Theme-Toggle Dark/Light Mode).
-- **Asynchrone Daten & Geodaten-Anbindung (10 Pkt.):**
-  - Einbinden einer interaktiven **OpenStreetMap-Karte z.B. via Leaflet.js**.
-  - Asynchrones Ladeneiner eigenen **GeoJSON-Datei** mittels `fetch()` & `async/await` inkl. dynamischer Popups
+- **Asynchrone Daten & Geodaten-oder Three.js Anbinfung (10 Pkt.):**
+  - Einbinden einer interaktiven **OpenStreetMap-Karte z.B. via Leaflet.js**. **ODER**
+  - Asynchrones Ladeneiner eigenen **GeoJSON-Datei- **ODER** Einbinden von 3D-WebGL z.B. via Three.js.
 - **Formularverarbeitung & Validierung (10 Pkt.):**
   - Kontakt- oder Datenformular mit nativer JS-/HTML5-Validierung (`checkValidity()`, `FormData`).
-- **State Management / Persistence (5 Pkt.):**
-  - Speichern von Nutzer-Preferences (z. B. Dark Mode / Karten-Filter) in `localStorage
-  **ODER** GeoJSON-Export per Blob API.
 
 ---
 
