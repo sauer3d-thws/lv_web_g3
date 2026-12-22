@@ -1,5 +1,5 @@
 ---
-marp: true
+marp: false
 theme: thws-sts
 paginate: true
 header: '**Webprogrammierung** <br> THWS Modul-Nr: 6322170'
@@ -162,9 +162,9 @@ footer: '[zurück zur Übersicht](../index.html)'
 ## Checkliste Meilenstein 3
 
 - [x] **DOM-Manipulation & Event-Handling:** Interaktives Mobil-Menü und mindestens 1 weiteres dynamisches Event implementiert.
-- [x] **Asynchrone Daten & Geodaten-Anbindung:** Interaktive OpenStreetMap-Karte und asynchrones Laden einer GeoJSON-Datei per `fetch()` & `async/await` mit dynamischen Popups.
+- [x] **Asynchrone Daten & Geodaten-Anbindung oder Laden von ThreeJS:** Interaktive OpenStreetMap-Karte und asynchrones Laden einer GeoJSON-Datei / 3D-Daten per `fetch()` & `async/await`.
 - [x] **Formularverarbeitung & Validierung:** Kontakt- oder Datenformular mit nativer JS-/HTML5-Validierung.
-- [x] **State Management / Persistence:** Speichern von Nutzer-Preferences in `localStorage` oder GeoJSON-Export per Blob API.
+
 
 ---
 <!-- _class: vielText vielText2-->

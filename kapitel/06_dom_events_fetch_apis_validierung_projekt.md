@@ -219,6 +219,52 @@ Nutze `classList` für visuelle Änderungen anstelle von direkten Inline-Styles 
 **Ausprobieren:**
 Öffne [`Samples/JS/dom-manipulation-demo.html`](../Samples/JS/dom-manipulation-demo.html) im Browser und teste die interaktiven Buttons!
 
+---
+### Hands-on 16 (1/2): Elemente finden & Text im DOM ändern
+
+**Ziel:** HTML-Elemente per JavaScript auswählen (`querySelector`) und ihren Text sowie CSS-Klassen verändern.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `16_dom_manipulation.html`.
+---
+2. **HTML mit `<style>` und `<script>` abtippen:**
+```html
+<!DOCTYPE html> <html lang="de">
+<head>
+  <style>
+    .hervorgehoben { background-color: #ffe082; padding: 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2 id="titel">Meine Geovis-Seite</h2>   <p class="status">Status: Noch nicht geladen</p>
+  <script>
+    const titel = document.querySelector("#titel");
+    const statusText = document.querySelector(".status");
+    titel.textContent = "Willkommen bei Webprogrammierung!";
+    statusText.textContent = "Status: Per JavaScript aktualisiert!";
+    statusText.classList.add("hervorgehoben");
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 16 (2/2): Neue Elemente per Code erzeugen
+
+3. **Ausführen & Ergebnis prüfen:**
+
+Öffne `16_dom_manipulation.html` im Browser.
+Überschrift und Status-Text wurden ersetzt, der Absatz hat einen gelben Hintergrund.
+
+4. **Neues Listenelement dynamisch anhängen:**
+Ergänze im `<script>` direkt darunter folgende Zeilen:
+```javascript
+const hinweis = document.createElement("p");
+hinweis.textContent = "Dieses Element wurde live mit createElement() erzeugt.";
+document.body.append(hinweis);
+```
+   - Speichern und im Browser neu laden (`F5`).
+   - *Lerneffekt:* Mit `querySelector()` veränderst du bestehende Elemente; mit `createElement()` + `append()` baust du neue Elemente direkt in die Seite ein.
+
 
 ---
 <!-- _class: structural -->
@@ -380,6 +426,58 @@ todoList.addEventListener('click', (event) => {
 Öffne [`Samples/JS/event-handling-demo.html`](../Samples/JS/event-handling-demo.html) im Browser und teste die interaktiven Buttons und Event-Handler!
 
 ---
+### Hands-on 17 (1/2): Auf Klicks reagieren mit `addEventListener`
+
+**Ziel:** Einen Button mit JavaScript verknüpfen, sodass bei jedem Klick etwas passiert – ohne `onclick` im HTML.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `17_event_handling.html`.
+
+---
+
+2. **HTML mit Button und `<script>` abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 17: Event-Handling</h1>
+  <button id="klick-btn">Hier klicken!</button>
+  <p id="ausgabe">Klicks: 0</p>
+  <script>
+    let zaehler = 0;
+    const button = document.querySelector("#klick-btn");
+    const ausgabe = document.querySelector("#ausgabe");
+    button.addEventListener("click", () => {
+      zaehler++;
+      ausgabe.textContent = `Klicks: ${zaehler}`;
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 17 (2/2): Das `event`-Objekt beobachten
+
+3. **Ausführen & Testen:**
+- Öffne `17_event_handling.html` im Browser und klicke mehrfach auf den Button.
+- Die Zahl hinter `Klicks:` zählt bei jedem Klick um 1 hoch.
+
+---
+
+4. **Das `event`-Objekt nutzen:**
+- Passe den `addEventListener`-Block so an, dass `event` als Parameter übergeben wird:
+```javascript
+button.addEventListener("click", (event) => {
+  zaehler++;
+  ausgabe.textContent = `Klicks: ${zaehler}`;
+  event.target.textContent = `Geklickt (${zaehler}x)`;
+  console.log("Ausgelöst durch:", event.target);
+});
+```
+   - Speichern, neu laden (`F5`) und mit `F12` ➔ **Console** prüfen.
+   - *Lerneffekt:* `event.target` zeigt immer genau auf das HTML-Element, das geklickt wurde.
+
+---
 <!-- _class: structural -->
 
 ## Asynchrone Programmierung & Fetch API
@@ -499,6 +597,58 @@ Verwende ausschließlich `async / await` in Kombination mit `fetch()` für alle 
 
 **Ausprobieren:**
 Öffne [`Samples/JS/async-fetch-demo.html`](../Samples/JS/async-fetch-demo.html) im Browser und teste den asynchronen Geodaten-Abruf!
+
+---
+### Hands-on 18 (1/2): Daten mit `fetch()` & `async / await` laden
+
+**Ziel:** Externe JSON-Daten aus dem Internet abrufen und direkt auf der Webseite anzeigen.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `18_fetch_api.html`.
+
+---
+
+2. **HTML mit `<script>` abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 18: Fetch API</h1>
+  <button id="lade-btn">Nutzerdaten laden</button>
+  <p id="ergebnis">Noch nichts geladen...</p>
+  <script>
+    const btn = document.querySelector("#lade-btn");
+    const ausgabe = document.querySelector("#ergebnis");
+    btn.addEventListener("click", async () => {
+      ausgabe.textContent = "Lade Daten...";
+      const antwort = await fetch("https://jsonplaceholder.typicode.com/users/1");
+      const daten = await antwort.json();
+      ausgabe.textContent = `Name: ${daten.name} (Stadt: ${daten.address.city})`;
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 18 (2/2): Fehlerbehandlung mit `try ... catch` einbauen
+
+3. **Ausführen & Testen:**
+   - Öffne `18_fetch_api.html` im Browser und klicke auf **Nutzerdaten laden**.
+   - Nach kurzem Laden erscheint: `Name: Leanne Graham (Stadt: Gwenborough)`.
+
+4. **Fehlerfall sauber abfangen:**
+   - Ersetze den Inhalt des Klick-Listeners durch eine abgesicherte `try ... catch`-Version:
+```javascript
+try {
+  const antwort = await fetch("https://jsonplaceholder.typicode.com/users/999999");
+  if (!antwort.ok) throw new Error(`HTTP-Fehler: ${antwort.status}`);
+  const daten = await antwort.json();
+  ausgabe.textContent = `Name: ${daten.name}`;
+} catch (fehler) {
+  ausgabe.textContent = `Fehler beim Laden: ${fehler.message}`;
+}
+```
+   - Speichern, neu laden (`F5`) und klicken: Statt abzustürzen, zeigt die Seite sauber `Fehler beim Laden: HTTP-Fehler: 404` an.
 
 ---
 <!-- _class: structural -->
@@ -673,6 +823,54 @@ const response = await fetch('/api/ai-generate', {
 Nutze `localStorage` für persistenten Status, `Blob` / `FileReader` für den Dateiaustausch, sichere Web APIs mit Permission-Handling und erstelle Code KI-gestützt auf Basis klarer Spezifikationen (SDD).
 
 ---
+### Hands-on 19 (1/2): Werte dauerhaft speichern mit `localStorage`
+
+**Ziel:** Eine Eingabe im Browser speichern, sodass sie auch nach einem Neuladen (`F5`) erhalten bleibt.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `19_localstorage.html`.
+
+2. **HTML mit Eingabefeld & `<script>` abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 19: localStorage</h1>
+  <input id="name-input" type="text" placeholder="Dein Name">
+  <button id="save-btn">Speichern</button>
+  <p id="begruessung">Noch kein Name gespeichert.</p>
+
+  <script>
+    const input = document.querySelector("#name-input");
+    const saveBtn = document.querySelector("#save-btn");
+    const text = document.querySelector("#begruessung");
+
+    saveBtn.addEventListener("click", () => {
+      localStorage.setItem("meinName", input.value);
+      text.textContent = `Gespeichert: Hallo ${input.value}!`;
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 19 (2/2): Gespeicherten Wert beim Start wieder laden
+
+3. **Beim Seitenstart automatisch auslesen:**
+   - Ergänze ganz unten im `<script>` (nach `saveBtn.addEventListener(...)`) folgende Zeilen:
+```javascript
+const gespeicherterName = localStorage.getItem("meinName");
+if (gespeicherterName) {
+  text.textContent = `Willkommen zurück, ${gespeicherterName}!`;
+}
+```
+
+4. **Testen & in den DevTools kontrollieren:**
+   - Öffne `19_localstorage.html`, gib deinen Namen ein und klicke auf **Speichern**.
+   - Drücke `F5` (Seite neu laden): Der Text `Willkommen zurück, ...!` erscheint sofort wieder!
+   - *Profi-Check:* Drücke `F12` ➔ Reiter **Application** (Chrome) ➔ **Local Storage**: Dort siehst du den Eintrag `meinName` direkt liegen.
+
+---
 
 ---
 <!-- _class: structural -->
@@ -771,6 +969,52 @@ if (!form.checkValidity()) {
 
 **Ausprobieren:**
 Öffne [`Samples/JS/form-validation-demo.html`](../Samples/JS/form-validation-demo.html) im Browser und teste die Formular-Validierung & Extraktion!
+
+---
+### Hands-on 20 (1/2): Formular abfangen & mit `FormData` auslesen
+
+**Ziel:** Das automatische Neuladen beim Absenden verhindern und alle Felder bequem als Objekt auslesen.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `20_formular.html`.
+
+2. **HTML mit `<form>` und `<script>` abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 20: Formular &amp; FormData</h1>
+  <form id="ort-form">
+    <input name="stadt" type="text" required placeholder="Stadt (Pflicht)">
+    <input name="plz" type="number" required placeholder="PLZ (Zahl)">
+    <button type="submit">Absenden</button>
+  </form>
+  <p id="ausgabe"></p>
+
+  <script>
+    const form = document.querySelector("#ort-form");
+    const ausgabe = document.querySelector("#ausgabe");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault(); // Verhindert das Neuladen der Seite!
+      const daten = Object.fromEntries(new FormData(form));
+      ausgabe.textContent = `Erfasst: ${daten.plz} ${daten.stadt}`;
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 20 (2/2): Native HTML5-Validierung testen
+
+3. **Ausführen & gültige Daten testen:**
+   - Öffne `20_formular.html` im Browser, fülle *Stadt* (z. B. `Würzburg`) und *PLZ* (`97070`) aus und klicke auf **Absenden**.
+   - Die Seite lädt **nicht** neu und zeigt direkt `Erfasst: 97070 Würzburg`.
+
+4. **Pflichtfeld- & Typ-Validierung provozieren:**
+   - Lade die Seite neu (`F5`), lasse das Feld *Stadt* leer und klicke auf **Absenden**.
+   - *Beobachtung:* Der Browser blockiert das `submit`-Event automatisch und zeigt eine eingebaute Fehlermeldung (*„Füllen Sie dieses Feld aus“*).
+   - *Lerneffekt:* Dank `required` und `type="number"` übernimmt der Browser die Basis-Prüfung – `FormData` liest danach alle `name`-Attribute automatisch ein.
 
 ---
 <!-- _class: structural -->
