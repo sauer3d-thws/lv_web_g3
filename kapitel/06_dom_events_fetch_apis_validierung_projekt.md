@@ -81,6 +81,21 @@ Der moderne Standard zur Elementauswahl mittels flexibler **CSS-Selektoren**:
   ```
 
 ---
+### Klassiker im Vergleich: `getElementById` & `getElementsByClassName`
+
+In Tutorials und älterem Code begegnen euch häufig noch diese spezialisierten Methoden:
+
+
+| Klassische Methode | Modernes Äquivalent | Wichtiger Unterschied |
+| :--- | :--- | :--- |
+| `getElementById("submitBtn")` | `querySelector("#submitBtn")` | **Kein `#`** nötig; liefert einzelnes Element |
+| `getElementsByClassName("card")` | `querySelectorAll(".card")` | **Kein `.`** nötig; liefert **live `HTMLCollection`** (kein `.forEach()`) |
+
+---
+
+> **Merksatz:** `getElementById()` ist weiterhin üblich, `querySelector()` / `querySelectorAll()` sind aber flexibler und bieten `.forEach()`.
+
+---
 ### Traversierung im DOM-Baum (Navigieren)
 
 Gezieltes Wandern zwischen Eltern-, Geschwister- und Kind-Elementen:
